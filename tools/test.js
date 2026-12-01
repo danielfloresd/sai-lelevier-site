@@ -1,0 +1,25 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const errs=[];
+  const ctx = await b.newContext({viewport:{width:1280,height:800}, locale:'es-MX'});
+  const pg = await ctx.newPage(); pg.on('pageerror', e=>errs.push(e.message));
+  await pg.goto('http://localhost:8765/academia.html'); await pg.waitForTimeout(800);
+  const vis = () => pg.$$eval('.work', w=>w.filter(x=>!x.classList.contains('hidden')).length);
+  console.log('default visible', await vis());
+  await pg.click('.filter[data-filter="todos"]'); console.log('todos', await vis());
+  await pg.click('.filter[data-filter="infantil"]'); console.log('infantil', await vis());
+  await pg.click('.filter[data-filter="todos"]'); await pg.fill('#search','oleo'); await pg.waitForTimeout(200); console.log('search oleo (accent-insensitive)', await vis());
+  await pg.fill('#search','zzzz'); await pg.waitForTimeout(200); console.log('empty shown', await pg.$eval('.empty', e=>e.classList.contains('show')));
+  await pg.fill('#search','');
+  const car = pg.locator('.omar-carousel').first(); await car.scrollIntoViewIfNeeded(); await car.hover();
+  await car.locator('.omar-arrow.next').click(); await pg.waitForTimeout(800);
+  console.log('carousel idx', await car.locator('.omar-track').evaluate(t=>Math.round(t.scrollLeft/t.clientWidth)), 'dot on', await car.locator('.omar-dots i.on').count());
+  await pg.goto('http://localhost:8765/index.html'); await pg.waitForTimeout(800);
+  await pg.locator('.art').first().click(); await pg.waitForTimeout(900);
+  await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(700);
+  console.log('lightbox', await pg.$eval('.lb-count', e=>e.textContent), await pg.$eval('.lb-cap .t', e=>e.textContent));
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(600);
+  console.log('closed', !(await pg.$eval('.lightbox', e=>e.classList.contains('open'))));
+  await pg.mouse.wheel(0,-3000); await pg.waitForTimeout(700); await pg.click('.site-nav a[href="/galeria.html"]'); await pg.waitForURL('**/galeria.html'); console.log('nav ok', pg.url());
+  console.log('errors:', errs.length? errs : 'none'); await b.close();
+})();

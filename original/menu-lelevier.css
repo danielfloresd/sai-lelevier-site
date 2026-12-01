@@ -1,0 +1,11 @@
+header.site-header{box-sizing:border-box;position:relative;inset:auto;width:100%;height:auto;display:flex;flex-flow:column nowrap;align-items:center;justify-content:center;gap:14px;padding:25px 5% 21px;background:#141311;color:#f2efe8;border-bottom:1px solid #38352f}
+.site-header .site-title{margin:0;font:400 clamp(38px,4.4vw,58px)/1 Italiana,serif;letter-spacing:.055em;color:inherit}
+header.site-header nav{display:flex;align-items:center;justify-content:center;max-width:none;width:auto;gap:clamp(20px,3.5vw,48px);flex-wrap:nowrap;font:400 clamp(22px,2.2vw,32px)/1.25 sans-serif;letter-spacing:.1em}
+header.site-header nav a{display:block;color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;text-align:center;padding:5px 2px}
+header.site-header nav a:hover,header.site-header nav a:focus-visible{color:#e6d2ac}
+@media(max-width:700px){header.site-header{padding:22px 18px 18px;gap:13px}header.site-header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:460px;gap:4px;font-size:clamp(15px,5.1vw,22px);letter-spacing:.06em}header.site-header nav a{padding:7px 1px}}
+.site-header .language-flags{position:absolute;top:5px;right:clamp(12px,3vw,40px);display:flex;align-items:center;gap:12px;font:14px/1.3 'DM Sans',sans-serif}
+.language-flags a{display:inline-flex;align-items:center;min-height:40px;color:inherit;text-decoration:none}
+.language-flags a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#cfb486}
+.language-flags a:hover,.language-flags a:focus-visible{color:#e6d2ac}
+@media(max-width:840px){header.site-header{padding-top:51px}}
