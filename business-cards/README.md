@@ -1,0 +1,11 @@
+# Business cards
+
+Two designs, 9 × 5 cm with 3 mm bleed (PDF page 1 = front, page 2 = back). The QR code points to https://www.sailelevier.com.
+
+- `tarjeta-la-perla.pdf`: artwork front ("La Perla"), dark back with contacts and QR.
+- `tarjeta-minimal.pdf`: typographic dark front, cream back with QR, quote and contacts.
+- `*-frente.png` / `*-reverso.png`: previews of the trimmed cards.
+
+To regenerate, put `make-cards.js` in a folder with `perla-print.jpg` (the La Perla image from the site's Wix Media),
+run `npm i qrcode@1.5.4 @fontsource/italiana@5.1.0 @fontsource/dm-sans@5.1.0 @fontsource/cormorant-garamond@5.1.0 playwright`,
+then `node make-cards.js <output-folder>`.
