@@ -64,3 +64,8 @@ Wix inserts its own `wix-site-script` tag when serving pages; it is not part of 
 - Every page has a unique title and description, canonical and hreflang links, Open Graph tags and
   JSON-LD (artist, artworks, gallery, academy).
 - The site's `llms.txt` (managed in Wix) describes the artist, pages and contacts for AI search tools.
+
+### Google Search Console
+
+The site is verified in Google Search Console through the `google-site-verification` meta tag in
+`site/index.html`. Keep that tag: Google rechecks it, and removing it loses ownership.
