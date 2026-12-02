@@ -100,7 +100,32 @@ async function main() {
     </div>
   </section>`;
 
-  const designs = { 'tarjeta-la-perla': [perlaFront, perlaBack], 'tarjeta-minimal': [minFront, minBack] };
+  // ---------- Design 3: one side, black ink only on white ----------
+  const qrBlack = await QRCode.toString(URL, { type: 'svg', errorCorrectionLevel: 'Q', margin: 0, color: { dark: '#000000ff', light: '#00000000' } });
+  const bw = `
+  <section class="card" style="background:#fff;color:#000">
+    <div class="safe" style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5cm">
+      <div style="display:grid;gap:.22cm">
+        <div>
+          <div class="name" style="font-size:14pt;letter-spacing:.14em;white-space:nowrap">SAI LELEVIER</div>
+          <div class="cap" style="margin-top:.12cm;color:#000;letter-spacing:.2em;white-space:nowrap">Artista plástica · Visual artist</div>
+        </div>
+        <div style="height:.5pt;width:1cm;background:#000"></div>
+        <div class="contact" style="color:#000">
+          <div><b style="color:#000">WhatsApp</b>+52 662 196 0702</div>
+          <div><b style="color:#000">Instagram</b>@sailelevier</div>
+          <div><b style="color:#000">Web</b>sailelevier.com</div>
+        </div>
+        <div class="cap" style="font-size:4.9pt;color:#000">Hermosillo · Sonora · México</div>
+      </div>
+      <div style="display:grid;justify-items:center;gap:.16cm">
+        <div style="width:2.2cm;height:2.2cm">${qrBlack}</div>
+        <div class="cap" style="font-size:4.6pt;letter-spacing:.24em;color:#000">Ver obra · View work</div>
+      </div>
+    </div>
+  </section>`;
+
+  const designs = { 'tarjeta-la-perla': [perlaFront, perlaBack], 'tarjeta-minimal': [minFront, minBack], 'tarjeta-blanco-negro': [bw] };
   const browser = await chromium.launch();
   fs.mkdirSync(OUT, { recursive: true });
   for (const [name, sides] of Object.entries(designs)) {
@@ -117,7 +142,8 @@ async function main() {
     const pxPerCm = 96 / 2.54;
     for (const [i, el] of cards.entries()) {
       const box = await el.boundingBox();
-      await page.screenshot({ path: path.join(OUT, `${name}-${i ? 'reverso' : 'frente'}.png`),
+      const suffix = cards.length === 1 ? '' : i ? '-reverso' : '-frente';
+      await page.screenshot({ path: path.join(OUT, `${name}${suffix}.png`),
         clip: { x: box.x + B * pxPerCm, y: box.y + B * pxPerCm, width: W * pxPerCm, height: H * pxPerCm } });
     }
     await page.close();
