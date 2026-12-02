@@ -130,8 +130,17 @@ async function main() {
     .replace('Artista plástica · Visual artist', 'Artist · Academy · Gallery')
     .replace('<b style="color:#000">WhatsApp</b>', '<b style="color:#000">Phone</b>')
     .replace('Hermosillo · Sonora · México', 'Hermosillo · Sonora · Mexico')
-    .replace('Ver obra · View work', 'View work');
-  for (const t of ['Artist · Academy · Gallery', '>Phone<', 'Sonora · Mexico<', '>View work<'])
+    .replace('Ver obra · View work', 'View work')
+    // larger type for the English card
+    .replace('font-size:14pt;letter-spacing:.14em;white-space:nowrap">SAI LELEVIER', 'font-size:17pt;letter-spacing:.12em;white-space:nowrap">SAI LELEVIER')
+    .replace('class="cap" style="margin-top:.12cm;color:#000;letter-spacing:.2em;white-space:nowrap"', 'class="cap" style="margin-top:.14cm;color:#000;font-size:7.4pt;letter-spacing:.16em;white-space:nowrap"')
+    .replace('<div style="height:.5pt;width:1cm;background:#000"></div>', '')
+    .replace('<div class="contact" style="color:#000">', '<div class="contact" style="color:#000;font-size:8.8pt;gap:.12cm">')
+    .replaceAll('<b style="color:#000">', '<b style="color:#000;font-size:6.2pt;letter-spacing:.18em">')
+    .replace('class="cap" style="font-size:4.9pt;color:#000"', 'class="cap" style="font-size:6.2pt;letter-spacing:.18em;color:#000;white-space:nowrap"')
+    .replace('<div style="width:2.2cm;height:2.2cm">', '<div style="width:2.1cm;height:2.1cm">')
+    .replace('font-size:4.6pt;letter-spacing:.24em;color:#000">View work', 'font-size:6.4pt;letter-spacing:.2em;color:#000;white-space:nowrap">View work');
+  for (const t of ['Artist · Academy · Gallery', '>Phone<', 'Sonora · Mexico<', '>View work<', 'font-size:17pt', 'font-size:8.8pt', 'font-size:6.2pt;letter-spacing:.18em;color:#000;white-space', 'font-size:6.4pt'])
     if (!bwEn.includes(t)) throw new Error('English card text not applied: ' + t);
 
   const designs = { 'tarjeta-la-perla': [perlaFront, perlaBack], 'tarjeta-minimal': [minFront, minBack], 'tarjeta-blanco-negro': [bw], 'business-card-bw-en': [bwEn] };
