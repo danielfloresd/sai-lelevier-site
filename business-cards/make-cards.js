@@ -157,6 +157,38 @@ async function main() {
     }
     await page.close();
   }
+
+  // ---------- A4 sheet for a home/office printer: 10 copies of the English B&W card ----------
+  // Cards are butted together (white background needs no bleed); crop marks sit in the outer margins.
+  const COLS = 2, ROWS = 5, A4W = 21, A4H = 29.7;
+  const gx = (A4W - COLS * W) / 2, gy = (A4H - ROWS * H) / 2;
+  const cardInner = bwEn.replace('<section class="card"', `<section class="card" style="position:absolute;left:-${B}cm;top:-${B}cm"`)
+    .replace('style="position:absolute;left:-0.3cm;top:-0.3cm" style="', 'style="position:absolute;left:-0.3cm;top:-0.3cm;');
+  let cells = '';
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++)
+    cells += `<div style="position:absolute;left:${gx + c * W}cm;top:${gy + r * H}cm;width:${W}cm;height:${H}cm;overflow:hidden">${cardInner}</div>`;
+  const mark = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  let marks = '';
+  const L = 0.6, gap = 0.15; // crop mark length and distance from the card grid (cm)
+  for (let c = 0; c <= COLS; c++) { const x = gx + c * W; marks += mark(x, gy - gap - L, x, gy - gap) + mark(x, gy + ROWS * H + gap, x, gy + ROWS * H + gap + L); }
+  for (let r = 0; r <= ROWS; r++) { const y = gy + r * H; marks += mark(gx - gap - L, y, gx - gap, y) + mark(gx + COLS * W + gap, y, gx + COLS * W + gap + L, y); }
+  const sheet = `<!doctype html><html><head><meta charset="utf-8"><style>${css}
+    @page{size:A4;margin:0} html,body{background:#fff;width:${A4W}cm;height:${A4H}cm;position:relative;overflow:hidden}
+    .card{break-after:auto}</style></head><body>${cells}
+    <svg style="position:absolute;inset:0" width="${A4W}cm" height="${A4H}cm" viewBox="0 0 ${A4W} ${A4H}"><g stroke="#000" stroke-width="0.01">${marks}</g></svg>
+    <div style="position:absolute;left:0;right:0;bottom:${gy / 2 - 0.15}cm;text-align:center;font:6pt 'DM Sans',sans-serif;color:#000">
+      A4 · 10 tarjetas 9 × 5 cm · Imprimir al 100% («Tamaño real»), sin «Ajustar a la página» · Cortar por las marcas</div></body></html>`;
+  const sheetFile = path.join(HERE, 'business-card-bw-en-a4.html');
+  fs.writeFileSync(sheetFile, sheet);
+  const sp = await browser.newPage({ deviceScaleFactor: 2 });
+  await sp.goto('file://' + sheetFile);
+  await sp.evaluate(() => document.fonts.ready);
+  await sp.waitForTimeout(300);
+  await sp.pdf({ path: path.join(OUT, 'business-card-bw-en-a4.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await sp.setViewportSize({ width: Math.round(A4W * 96 / 2.54), height: Math.round(A4H * 96 / 2.54) });
+  await sp.screenshot({ path: path.join(OUT, 'business-card-bw-en-a4.png') });
+  await sp.close();
+
   await browser.close();
 }
 main().catch(e => { console.error(e); process.exit(1); });
