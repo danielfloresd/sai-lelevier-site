@@ -125,7 +125,16 @@ async function main() {
     </div>
   </section>`;
 
-  const designs = { 'tarjeta-la-perla': [perlaFront, perlaBack], 'tarjeta-minimal': [minFront, minBack], 'tarjeta-blanco-negro': [bw] };
+  // English version of design 3
+  const bwEn = bw
+    .replace('Artista plástica · Visual artist', 'Visual Artist · Gallerist')
+    .replace('<b style="color:#000">WhatsApp</b>', '<b style="color:#000">Phone</b>')
+    .replace('Hermosillo · Sonora · México', 'Hermosillo · Sonora · Mexico')
+    .replace('Ver obra · View work', 'View work');
+  for (const t of ['Visual Artist · Gallerist', '>Phone<', 'Sonora · Mexico<', '>View work<'])
+    if (!bwEn.includes(t)) throw new Error('English card text not applied: ' + t);
+
+  const designs = { 'tarjeta-la-perla': [perlaFront, perlaBack], 'tarjeta-minimal': [minFront, minBack], 'tarjeta-blanco-negro': [bw], 'business-card-bw-en': [bwEn] };
   const browser = await chromium.launch();
   fs.mkdirSync(OUT, { recursive: true });
   for (const [name, sides] of Object.entries(designs)) {
